@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="https://www.thymeleaf.com">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#000000" />
+  <meta name="description" content="A website for managing project"/>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/create.css" />
+  <link rel="stylesheet" href="/css/media.css" />
+  <link rel="icon" href="/images/logo.jpg" />
+  <title>Edit</title>
+</head>
+<body>
+  <header class="header">
+    <div class="createMenu">
+      <button class="menuBtn">
+        <img class="menu__img" src="/images/icons/menu.png" alt="menu"/>
+      </button>
+      <div class="createPart">
+        <button class="createBtn" onclick="window.location.href='/create_project';"> + </button> <span class="create__text">Create</span>
+      </div>
+    </div>
+
+    <div class="account">
+      Hello John
+      <button class="accountBtn"><img class="account__img" alt="account"/></button>
+    </div>
+  </header>
+
+  <aside class="sidebar">
+    <div class="logo">
+      <img class="logo__img" src="/images/logo.jpg" alt="logo"/>
+    </div>
+
+    <div class="sidebarBtns">
+      <button class="sidebarBtn" onclick="window.location.href='/';">
+        <img class="sidebar__img home__img" src="/images/icons/home.png" alt="home"/>
+        Home
+      </button>
+      <button class="sidebarBtn">
+        <img class="sidebar__img profile__img" src="/images/icons/profile.png" alt="profile"/>
+        Profile
+      </button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <h1 class="title__h1">
+      Edit
+    </h1>
+
+    <section class="create">
+      <form th:action="@{/save}" method="POST" class="form" th:object="${project}">
+		<input type="hidden" name="id" th:value="${project.id}"/>
+        <div class="formContent">
+          <label class="form__label">Project name</label>
+          <input class="form__input" type="text" placeholder="Title" name="name" th:value="${project.name}"/>
+        </div>
+
+        <div class="formContent">
+          <label class="form__label">Project summary</label>
+          <input class="form__input" type="text" placeholder="Project summary" name="summary" th:value="${project.summary}"/>
+        </div>
+
+        <div class="formContent">
+          <label class="form__label">Project description</label>
+          <textarea class="form__input textarea__input" rows="5" placeholder="Description" name="description" th:field="*{description}"></textarea>
+        </div>
+
+        <div class="formContent">
+          <label class="form__label">Start</label>
+          <input class="form__input date__input" type="date" placeholder="DD-MM-YYYY" name="start" th:value="${project.start}"/>
+        </div>
+
+        <div class="formContent">
+          <label class="form__label">Due</label>
+          <input class="form__input date__input" type="date" placeholder="DD-MM-YYYY" name="due" th:value="${{project.due}}"/>
+        </div>
+
+        <div class="formContent">
+          <label class="form__label">Status</label>
+          <input class="form__input" type="text" placeholder="Status" name="status" th:value="${{project.status}}"/>
+        </div>
+
+        <button type="submit" class="submitBtn">Save</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="/js/javascript.js"></script>
+</body>
+</html>

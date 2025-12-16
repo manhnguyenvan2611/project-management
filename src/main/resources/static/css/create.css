@@ -1,0 +1,67 @@
+/*create .section*/
+.create {
+  width: 100%;
+}
+
+/**
+* form
+*/
+.form {
+  width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/*input container. div*/
+.formContent {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+}
+
+.form__label {
+  font-weight: 600;
+}
+
+.form__input, .submitBtn {
+  width: 100%;
+  border: var(--bd);
+  border-radius: var(--bdr);
+  padding: 10px;
+}
+
+.textarea__input {
+  height: 100px;
+}
+
+.date__input {
+  width: 250px;
+}
+
+.submitBtn {
+  background: var(--comp);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+@media (max-width: 975px) {
+  /**
+  * form
+  */
+  .form {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 620px) {
+  /**
+  * form
+  */
+  .form {
+    width: 100%;
+  }
+}

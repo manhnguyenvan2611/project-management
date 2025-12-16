@@ -1,0 +1,58 @@
+@media (max-width: 975px) {
+  .title__h1 {
+    font-size: var(--font2);
+  }
+
+  /**
+  * sidebar. aside
+  */
+  .sidebar {
+    top: 50px;
+    gap: 10px;
+    display: none;
+  }
+
+  .display-sidebar {
+    display: flex;
+  }
+
+  .accountBtn {
+    width: 30px;
+    height: 30px;
+  }
+
+  .menuBtn {
+    display: block;
+  }
+
+  /**
+  * header
+  */
+  .header {
+    left: 0;
+    height: 50px;
+  }
+
+  .createBtn {
+    width: 30px;
+    height: 30px;
+    font-size: 20px;
+  }
+
+  /*create text next to the button. span*/
+  .create__text {
+    display: none;
+  }
+
+
+  /**
+  * main
+  */
+  main {
+    left: 0;
+    top: 50px;
+    gap: 10px;
+    padding: 10px;
+  }
+
+}

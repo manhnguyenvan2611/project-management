@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="https://www.thymeleaf.com">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#000000" />
+  <meta name="description" content="A website for managing project"/>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/read.css" />
+  <link rel="stylesheet" href="/css/media.css" />
+  <link rel="icon" href="/images/logo.jpg" />
+  <title>Reading</title>
+</head>
+<body>
+  <header class="header">
+    <div class="createMenu">
+      <button class="menuBtn">
+        <img class="menu__img" src="/images/icons/menu.png" alt="menu"/>
+      </button>
+      <div class="createPart">
+        <button class="createBtn" onclick="window.location.href='/create_project';"> + </button> <span class="create__text">Create</span>
+      </div>
+    </div>
+
+    <div class="account">
+      Hello John
+      <button class="accountBtn"><img class="account__img" alt="account"/></button>
+    </div>
+  </header>
+
+  <aside class="sidebar">
+    <div class="logo">
+      <img class="logo__img" src="/images/logo.jpg" alt="logo"/>
+    </div>
+
+    <div class="sidebarBtns">
+      <button class="sidebarBtn" onclick="window.location.href='/';">
+        <img class="sidebar__img home__img" src="/images/icons/home.png" alt="home"/>
+        Home
+      </button>
+      <button class="sidebarBtn">
+        <img class="sidebar__img profile__img" src="/images/icons/profile.png" alt="profile"/>
+        Profile
+      </button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <h1 class="title__h1">
+      Reading
+    </h1>
+
+    <article class="read" th:object="${project}">
+      <h2 class="read__title" th:text="${project.name}">Project name</h2>
+      <time class="read__time read__start" th:text="'Start: ' + ${project.start}">Start: 12-02-2025</time>
+      <time class="read__time read__due" th:text="'Due: ' + ${project.due}">Due: 18-02-2025</time>
+      <div class="read__status" th:text="'Status: ' + ${project.status}">Status: processing</div>
+      <pre class="read__para" th:text="${project.description}">
+project description project description project description
+project description project description project description
+project description project description project description
+project description project description project description
+project description project description project description
+      </pre>
+    </article>
+  </main>
+
+  <script src="/js/javascript.js"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="https://www.thymeleaf.com">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#000000" />
+  <meta name="description" content="A website for managing project"/>
+  <link rel="stylesheet" href="/css/styles.css"/>
+  <link rel="stylesheet" href="/css/index.css"/>
+  <link rel="stylesheet" href="/css/media.css"/>
+  <link rel="icon" href="/images/logo.jpg" />
+  <title>Home</title>
+</head>
+<body>
+  <header class="header">
+    <div class="createMenu">
+      <button class="menuBtn">
+        <img class="menu__img" src="/images/icons/menu.png" alt="menu"/>
+      </button>
+      <div class="createPart">
+        <button class="createBtn" onclick="window.location.href='/create_project';"> + </button> <span class="create__text">Create</span>
+      </div>
+    </div>
+
+    <div class="account">
+      Hello John
+      <button class="accountBtn"><img class="account__img" alt="account"/></button>
+    </div>
+  </header>
+
+  <aside class="sidebar">
+    <div class="logo">
+      <img class="logo__img" src="/images/logo.jpg" alt="logo"/>
+    </div>
+
+    <div class="sidebarBtns">
+      <button class="sidebarBtn" onclick="window.location.href='/';">
+        <img class="sidebar__img home__img" src="/images/icons/home.png" alt="home"/>
+        Home
+      </button>
+      <button class="sidebarBtn">
+        <img class="sidebar__img profile__img" src="/images/icons/profile.png" alt="profile"/>
+        Profile
+      </button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <h1 class="title__h1">
+      Projects
+    </h1>
+
+    <section class="projects">
+      <div th:each="p:${project}" class="project">
+		<a class="projectNameLink" th:href="@{/readMyProject/{id}(id=${p.id})}">
+	        <h3 class="project__name" th:text="${p.name}">
+				Project name
+			</h3>
+		</a>
+        <p class="project__summary" th:text="${p.summary}">
+          project summary project summary project summary
+          project summary project summary project summary
+          project summary project summary project summary
+          project summary project summary project summary
+          project summary project summary project summary
+        </p>
+        <time class="project__start" th:text="${p.start}">Start: 12-03-2025</time>
+        <time class="project__due" th:text="${p.due}">Due: 12-03-2025</time>
+        <div class="project__status" th:text="${p.status}">Status: processing</div>
+        <div class="editDelete">
+          <button class="editBtn">
+            <a th:href="@{/editMyProject/{id}(id=${p.id})}">
+				<img class="edit__img" src="/images/icons/edit.png" alt="edit"/>
+			</a>
+          </button>
+          <button class="deleteBtn">
+			<a th:href="@{/deleteMyProject/{id}(id=${p.id})}">
+            	<img class="edit__img" src="/images/icons/delete.png" alt="delete"/>
+			</a>
+          </button>
+        </div>
+      </div>
+    
+
+    </section>
+  </main>
+
+  <script src="/js/javascript.js"></script>
+</body>
+</html>

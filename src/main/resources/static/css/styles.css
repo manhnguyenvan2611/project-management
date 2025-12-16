@@ -1,0 +1,178 @@
+@import url('https://fonts.googleapis.com/css2?family=Inspiration&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat+Alternates:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+
+:root {
+  --bg: #FAF9F6;
+  --comp: white;
+  --bdr: 10px;
+  --bd: 1px solid rgba(0,0,0,0.3);
+  --font1: 50px;
+  --font2: 30px;
+  --font3: 24px;
+  --font4: 12px;
+}
+
+* {
+  border: none;
+  margin: 0;
+  padding: 0;
+  outline: none;
+  text-decoration: none;
+  font-size: 18px;
+  font-family: Montserrat, Inter, Nunito, sans-serif, Arial, Helvetica;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--bg);
+}
+
+img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+button {
+  background: none;
+  cursor: pointer;
+}
+
+/**
+* header
+*/
+.header {
+  position: fixed;
+  top: 0;
+  left: 300px;
+  right: 0;
+  height: 70px;
+  background: var(--comp);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  border-bottom: var(--bd);
+  z-index: 200;
+}
+
+/*menu button, create button container. div*/
+.createMenu {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.menuBtn {
+  width: 30px;
+  height: 30px;
+  display: none;
+}
+
+/*create button container. div*/
+.createPart {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.createBtn {
+  width: 50px;
+  height: 50px;
+  border: var(--bd);
+  border-radius: var(--bdr);
+  font-size: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/*account container. div*/
+.account {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.accountBtn {
+  width: 50px;
+  height: 50px;
+  border-radius: 100%;
+  border: var(--bd);
+}
+
+/**
+* sidebar. aside
+*/
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: var(--comp);
+  padding: 20px;
+  width: 300px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: scroll;
+  gap: 50px;
+  border-right: var(--bd);
+  z-index: 100;
+}
+
+.logo, .logo__img {
+  width: 100px;
+  height: 100px;
+  border-radius: var(--bdr);
+  border: var(--bd);
+}
+
+/*sidebar button container. div*/
+.sidebarBtns {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+}
+
+.sidebarBtn {
+  width: 100%;
+  height: 50px;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 5px;
+  border-radius: var(--bdr);
+}
+
+.sidebarBtn:hover {
+  background: rgba(0,0,0,0.1);
+  opacity: 0.5;
+}
+
+.sidebar__img {
+  width: 30px;
+  height: 30px;
+}
+
+/**
+* main
+*/
+main {
+  position: absolute;
+  top: 70px;
+  left: 300px;
+  right: 0;
+  bottom: 0;
+  min-height: calc(100vh - 70px);
+  height: fit-content;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.title__h1 {
+  font-size: var(--font1);
+}
+

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="https://www.thymeleaf.com">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#000000" />
+  <meta name="description" content="A website for managing project"/>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/create.css" />
+  <link rel="stylesheet" href="/css/media.css" />
+  <link rel="icon" href="/images/logo.jpg" />
+  <title>Create</title>
+</head>
+<body>
+  <header class="header">
+    <div class="createMenu">
+      <button class="menuBtn">
+        <img class="menu__img" src="/images/icons/menu.png" alt="menu"/>
+      </button>
+      <div class="createPart">
+        <button class="createBtn"> + </button> <span class="create__text">Create</span>
+      </div>
+    </div>
+
+    <div class="account">
+      Hello John
+      <button class="accountBtn"><img class="account__img" alt="account"/></button>
+    </div>
+  </header>
+
+  <aside class="sidebar">
+    <div class="logo">
+      <img class="logo__img" src="/images/logo.jpg" alt="logo"/>
+    </div>
+
+    <div class="sidebarBtns">
+      <button class="sidebarBtn" onclick="window.location.href='/';">
+        <img class="sidebar__img home__img" src="/images/icons/home.png" alt="home"/>
+        Home
+      </button>
+      <button class="sidebarBtn">
+        <img class="sidebar__img profile__img" src="/images/icons/profile.png" alt="profile"/>
+        Profile
+      </button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <h1 class="title__h1">
+      Create
+    </h1>
+
+    <section class="create">
+      <form th:action="@{/save}" method="POST" class="form">
+        <div class="formContent">
+          <label class="form__label">Project name</label>
+          <input class="form__input" type="text" name="name" placeholder="Title"/>
+        </div>
+
+        <div class="formContent">
+          <label class="form__label">Project summary</label>
+          <input class="form__input" type="text" name="summary" placeholder="Project summary"/>
+        </div>
+
+        <div class="formContent">
+          <label class="form__label">Project description</label>
+          <textarea class="form__input textarea__input" name="description" rows="5" placeholder="Description"></textarea>
+        </div>
+
+        <div class="formContent">
+          <label class="form__label">Start</label>
+          <input class="form__input date__input" type="date" name="start" placeholder="DD-MM-YYYY"/>
+        </div>
+
+        <div class="formContent">
+          <label class="form__label">Due</label>
+          <input class="form__input date__input" type="date" name="due" placeholder="DD-MM-YYYY"/>
+        </div>
+
+        <div class="formContent">
+          <label class="form__label">Status</label>
+          <input class="form__input" type="text" name="status" placeholder="Status"/>
+        </div>
+
+        <button type="submit" class="submitBtn">create</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="/js/javascript.js"></script>
+</body>
+</html>
